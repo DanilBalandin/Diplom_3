@@ -32,17 +32,6 @@ public class AccountSteps extends Url {
                 .when()
                 .post(AUTHENTICATE_ACCOUNT);
     }
-    // Обновляем данные
-    @Step("Изменения в аккаунте")
-    @Description("Обновляем данные")
-    public Response accountUpdate(String accessToken, Account userData) {
-        setUrl();
-        return given()
-                .header("Authorization", accessToken)
-                .header("Content-type", "application/json")
-                .body(userData)
-                .patch(UPDATE_ACCOUNT);
-    }
 
 
     @Step("Удаление аккаунта")
