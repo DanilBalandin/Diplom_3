@@ -11,12 +11,12 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 public class RegistrationPage extends HomePage {
 
 // Короче с локаторами нужно будет поиграться. Пока оставляю так, но как буду запускать тесты - буду менять скорее всего
-    private final By registrationLink = By.xpath(".//a[text()='Зарегистрироваться'");
-    private final By firstNameInput = By.xpath("//label[text() = 'Имя']");
-    private final By emailRegistrationInput = By.cssSelector("input[name='email']");
-    private final By passwordRegistrationInput = By.cssSelector("input[name='password']");
+    private final By registrationLink = By.xpath(".//a[@class='Auth_link__1fOlj' and  @href = '/register']");
+    private final By firstNameInput = By.xpath(".//label[text() = 'Имя']/following-sibling::input");
+    private final By emailRegistrationInput = By.xpath(".//label[text() = 'Email']/following-sibling::input");
+    private final By passwordRegistrationInput = By.xpath(".//label[text() = 'Пароль']/following-sibling::input");
     private final By submitRegistrationButton = By.xpath("//button[contains(text(), 'Зарегистрироваться')]");
-    private final By passwordErrorText = By.cssSelector(".input__error");
+    private final By passwordErrorText = By.xpath(".//p [text() = 'Некорректный пароль']");
     private final By loginNavigationLink = By.cssSelector("a[href*='login']");
 
     public RegistrationPage(WebDriver driver) {
@@ -28,6 +28,9 @@ public class RegistrationPage extends HomePage {
         WebElement registerLink = wait.until(ExpectedConditions.elementToBeClickable(registrationLink));
         ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView(true);", registerLink);
         registerLink.click();
+
+        wait.until(ExpectedConditions.visibilityOfElementLocated(firstNameInput));
+        wait.until(ExpectedConditions.visibilityOfElementLocated(emailRegistrationInput));
     }
 
     @Step("Заполнить регистрационную форму")

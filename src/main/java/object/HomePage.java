@@ -64,7 +64,7 @@ public class HomePage {
     }
 
     @Step("Нажатие на кнопку Войти в аккаунт на главной странице")
-    public void clickLoginButtonOnMainPage() {
+    public void clickLoginButtonOnHomePage() {
         clickElement(loginButtonOnHomePage);
     }
 

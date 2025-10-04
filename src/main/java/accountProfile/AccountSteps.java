@@ -10,12 +10,17 @@ import static io.restassured.RestAssured.given;
 
 public class AccountSteps extends Url {
 
+
+    public AccountSteps() {
+
+    }
+
     // Тут регаем нового пользователя
     @Step("Создание нового пользователя")
     @Description("Будем передавать данные для регистрации")
-    public Response createNewUser(Account userData) {
+    public void createNewUser(Account userData) {
         setUrl();
-        return given()
+        given()
                 .header("Content-Type", "application/json")
                 .body(userData)
                 .post(REGISTER_ACCOUNT);
@@ -33,12 +38,12 @@ public class AccountSteps extends Url {
                 .post(AUTHENTICATE_ACCOUNT);
     }
 
-
+// Тут удаляем аккаунт
     @Step("Удаление аккаунта")
     @Description("Передаем токен и вызываем метод Delete")
-    public Response executeAccountRemoval(String accessToken) {
+    public void executeAccountRemoval(String accessToken) {
         setUrl();
-        return given()
+        given()
                 .header("Authorization", accessToken)
                 .delete(REMOVE_ACCOUNT);
     }
