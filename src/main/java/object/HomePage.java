@@ -16,23 +16,25 @@ public class HomePage {
     protected final WebDriver driver;
     protected final WebDriverWait wait;
 
-    private final By loginButtonOnHomePage =
-            By.xpath(".//button[contains(text(), 'Войти в аккаунт')]");
-    private final By orderButton = By.xpath(
-            "//button[contains(text(), 'Оформить заказ')]");
-    private final By accountButton = By.xpath(
-            ".//p[contains(text(), 'Личный Кабинет')]");
+    // Личный кабинет
+    private final By accountButton = By.xpath(".//p[contains(text(), 'Личный Кабинет')]");
+    // Войти в аккаунт на главной странице
+    private final By loginButtonOnHomePage = By.xpath(".//button[contains(text(), 'Войти в аккаунт')]");
+    // Оформить заказ (когда уже залогинен)
+    private final By orderButton = By.xpath("//button[contains(text(), 'Оформить заказ')]");
 
-    private final Map<String, By> partitionLocators = Map.of(
+
+    // Разделы
+    private final Map<String, By> sectionLocators = Map.of(
             "Булки", By.xpath(".//div[span[text()='Булки']]"),
             "Соусы", By.xpath(".//div[span[text()='Соусы']]"),
             "Начинки", By.xpath(".//div[span[text()='Начинки']]")
     );
-
-    private final Map<String, By> selectedPartitionLocators = Map.of(
-            "Булки", By.xpath(".//div [@class = 'tab_tab__1SPyG tab_tab_type_current__2BEPc pt-4 pr-10 pb-4 pl-10 noselect']/span[text()='Булки']"),
-            "Соусы", By.xpath(".//div [@class = 'tab_tab__1SPyG tab_tab_type_current__2BEPc pt-4 pr-10 pb-4 pl-10 noselect']/span[text()='Соусы']"),
-            "Начинки", By.xpath(".//div [@class = 'tab_tab__1SPyG tab_tab_type_current__2BEPc pt-4 pr-10 pb-4 pl-10 noselect']/span[text()='Начинки']")
+    // Выбранные разделы
+    private final Map<String, By> selectedSelectionLocators = Map.of(
+            "Булки", By.xpath(".//div[contains(@class, 'tab_tab_type_current')]/span[text()='Булки']"),
+            "Соусы", By.xpath(".//div[contains(@class, 'tab_tab_type_current')]/span[text()='Соусы']"),
+            "Начинки", By.xpath(".//div[contains(@class, 'tab_tab_type_current')]/span[text()='Начинки']")
     );
 
 
@@ -69,7 +71,7 @@ public class HomePage {
     }
 
     @Step("Нажатие на кнопку личный кабинет на главной странице")
-    public void clickPersonalAccountButton() {
+    public void clickAccountButton() {
         clickElement(accountButton);
     }
 
@@ -82,15 +84,15 @@ public class HomePage {
 
 
     @Step("Нажатие по разделу")
-    public void clickConstructorPartitions(String constructorPartitions) {
-        By locator = partitionLocators.get(constructorPartitions);
+    public void clickConstructorSelection(String constructorPartitions) {
+        By locator = sectionLocators.get(constructorPartitions);
         clickElement(locator);
     }
 
 
     @Step("Переход к разделам")
-    public boolean checkSwitchConstructorPartitions(String constructorPartitions) {
-        By locator = selectedPartitionLocators.get(constructorPartitions);
+    public boolean checkSwitchConstructorSelection(String constructorPartitions) {
+        By locator = selectedSelectionLocators.get(constructorPartitions);
         if (locator == null) {
             return false;
         }

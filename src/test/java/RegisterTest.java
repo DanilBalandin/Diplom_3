@@ -1,6 +1,7 @@
 import accountProfile.Account;
 import accountProfile.AccountSteps;
 import constans.Url;
+import io.github.bonigarcia.wdm.WebDriverManager;
 import io.restassured.response.Response;
 import object.AuthorizationPage;
 import object.HomePage;
@@ -11,6 +12,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import testAccountData.TestAccountBuilder;
 
 import static java.net.HttpURLConnection.HTTP_OK;
@@ -29,7 +31,16 @@ public class RegisterTest {
 
     @BeforeEach
     public void setUp() {
-        driver = new ChromeDriver();
+
+        String browser = System.getProperty("browser", "chrome");
+        ChromeOptions options = new ChromeOptions();
+        if (browser.equals("yandex")) {
+            System.setProperty("webdriver.chrome.driver", "src/test/resources/yandexdriver.exe");
+            options.setBinary("C:/Users/danil/AppData/Local/Yandex/YandexBrowser/Application/browser.exe");
+        } else {
+            WebDriverManager.chromedriver().setup();
+        }
+        driver = new ChromeDriver(options);
         driver.get(Url.URL);
         homePage = new HomePage(driver);
         registrationPage = new RegistrationPage(driver);
@@ -46,6 +57,7 @@ public class RegisterTest {
     @DisplayName("Регистрация пользователя")
     @Test
     public void registerTest()  {
+
         homePage.clickLoginButtonOnHomePage();
         registrationPage.navigateToRegistration();
         registrationPage.completeRegistrationForm(
@@ -53,6 +65,12 @@ public class RegisterTest {
                 register.getEmail(),
                 register.getPassword()
         );
+// Тест проходил в одиночку, но в скопе - падал, не успевал обработать, пооэтому добавил ожидание
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
 
         Response loginResponse = steps.authenticate(register);
         loginResponse.then()
@@ -82,7 +100,7 @@ public class RegisterTest {
 
         if (accessToken != null) {
             try {
-                steps.executeAccountRemoval(accessToken);
+                steps.deleteAccount(accessToken);
             } catch (Exception e) {
                 System.out.println("Ошибка при удалении пользователя: " + e.getMessage());
             }

@@ -20,7 +20,7 @@ public class AccountSteps extends Url {
     @Description("Будем передавать данные для регистрации")
     public void createNewUser(Account userData) {
         setUrl();
-        given()
+         given()
                 .header("Content-Type", "application/json")
                 .body(userData)
                 .post(REGISTER_ACCOUNT);
@@ -41,7 +41,7 @@ public class AccountSteps extends Url {
 // Тут удаляем аккаунт
     @Step("Удаление аккаунта")
     @Description("Передаем токен и вызываем метод Delete")
-    public void executeAccountRemoval(String accessToken) {
+    public void deleteAccount(String accessToken) {
         setUrl();
         given()
                 .header("Authorization", accessToken)
